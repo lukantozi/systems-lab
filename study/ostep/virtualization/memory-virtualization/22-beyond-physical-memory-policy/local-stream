@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+stream="0,2,4,6,8,10,0,2,4,6,8,10,0,2,4,6,8,10"
+declare -a policies=("FIFO" "RAND" "LRU" "CLOCK" "OPT")
+
+for policy in "${policies[@]}"; do
+    python paging-policy.py -a $stream -C $1 --policy=$policy -c
+done

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+unique=$1
+total=$2
+cache=$3
+stream="$(python random-stream.py $unique $total)"
+declare -a policies=("FIFO" "RAND" "LRU" "CLOCK" "OPT")
+
+for policy in "${policies[@]}"; do
+    ./paging-policy.py --policy="$policy" -C "$cache" -a "$stream" -c
+done
